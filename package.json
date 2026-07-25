@@ -1,0 +1,21 @@
+{
+  "name": "penilaian-rekan-kerja",
+  "version": "1.0.0",
+  "description": "Aplikasi Web Penilaian Rekan Kerja & Pemilihan Pegawai Teladan Instansi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "pegawai-teladan",
+    "penilaian-rekan-kerja",
+    "google-forms",
+    "google-sheets"
+  ],
+  "author": "Instansi",
+  "license": "ISC",
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
