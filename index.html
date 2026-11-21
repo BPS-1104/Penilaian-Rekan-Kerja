@@ -1,371 +1,357 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Penilaian Rekan Kerja - Penerapan 5 Budaya Organisasi BPS</title>
-  <meta name="description" content="Aplikasi Web Penilaian Rekan Kerja untuk Penerapan 5 Budaya Organisasi BPS & Pemilihan Pegawai Teladan.">
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome / Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Canvas Confetti CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-
-  <!-- Custom Stylesheet -->
+  <title>Penilaian Rekan Kerja</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Hidden Iframe for Seamless Google Form Post -->
-  <iframe name="hidden_gform_iframe" id="hidden_gform_iframe" style="display:none;"></iframe>
 
-  <div class="app-wrapper">
-    <!-- Top Navigation Header -->
-    <header class="main-header">
-      <div class="header-container">
-        <div class="brand-logo">
-          <div class="logo-icon">
-            <i class="fa-solid fa-award"></i>
-          </div>
-          <div class="brand-text">
-            <h1>Penilaian Rekan Kerja</h1>
-            <p>Penerapan 5 Budaya Organisasi BPS <span class="active-quarter-badge" id="headerQuarterBadge">TRIWULAN III</span></p>
-          </div>
-        </div>
+  <!-- Hidden elements for asynchronous Google Forms submission -->
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+  <form method="POST" target="hidden_iframe" id="real-google-form" style="display:none;">
+    <!-- Voter Identity -->
+    <input type="hidden" name="entry.172946375" id="entry.172946375">
+    
+    <!-- Q1 (Kedisiplinan) -->
+    <input type="hidden" name="entry.1172764076" id="entry.1172764076">
+    <input type="hidden" name="entry.667406807" id="entry.667406807">
+    <input type="hidden" name="entry.821291043" id="entry.821291043">
+    
+    <!-- Q2 (Energi Positif) -->
+    <input type="hidden" name="entry.1655685933" id="entry.1655685933">
+    <input type="hidden" name="entry.603660721" id="entry.603660721">
+    <input type="hidden" name="entry.1780363484" id="entry.1780363484">
+    
+    <!-- Q3 (Teman Diskusi Solutif) -->
+    <input type="hidden" name="entry.1440772113" id="entry.1440772113">
+    <input type="hidden" name="entry.217124217" id="entry.217124217">
+    <input type="hidden" name="entry.502694789" id="entry.502694789">
+    
+    <!-- Q4 (Sat-set & Tanggung Jawab) -->
+    <input type="hidden" name="entry.241218252" id="entry.241218252">
+    <input type="hidden" name="entry.1789757880" id="entry.1789757880">
+    <input type="hidden" name="entry.103395383" id="entry.103395383">
+    
+    <!-- Q5 (Trik & Cara Kerja Praktis) -->
+    <input type="hidden" name="entry.838929953" id="entry.838929953">
+    <input type="hidden" name="entry.2131433340" id="entry.2131433340">
+    <input type="hidden" name="entry.1034288732" id="entry.1034288732">
+    
+    <!-- Q6 (Cool & Rapi di bawah Deadline) -->
+    <input type="hidden" name="entry.1624184153" id="entry.1624184153">
+    <input type="hidden" name="entry.622116483" id="entry.622116483">
+    <input type="hidden" name="entry.293032745" id="entry.293032745">
+    
+    <!-- Q7 (Komunikasi Jelas) -->
+    <input type="hidden" name="entry.1601728395" id="entry.1601728395">
+    <input type="hidden" name="entry.325275427" id="entry.325275427">
+    <input type="hidden" name="entry.110919264" id="entry.110919264">
+    
+    <!-- Q8 (Asik Kerja Sama & Fast Response) -->
+    <input type="hidden" name="entry.616248580" id="entry.616248580">
+    <input type="hidden" name="entry.2133596251" id="entry.2133596251">
+    <input type="hidden" name="entry.1576415128" id="entry.1576415128">
+    
+    <!-- Q9 (Adem & Sopan Beri Saran) -->
+    <input type="hidden" name="entry.1697765697" id="entry.1697765697">
+    <input type="hidden" name="entry.1824981101" id="entry.1824981101">
+    <input type="hidden" name="entry.614601069" id="entry.614601069">
+    
+    <!-- Q10 (Teliti & Minim Salah) -->
+    <input type="hidden" name="entry.1482525708" id="entry.1482525708">
+    <input type="hidden" name="entry.106667127" id="entry.106667127">
+    <input type="hidden" name="entry.354149777" id="entry.354149777">
+    
+    <!-- Q11 (Rajin Cek Ulang Data) -->
+    <input type="hidden" name="entry.1754737579" id="entry.1754737579">
+    <input type="hidden" name="entry.1502248810" id="entry.1502248810">
+    <input type="hidden" name="entry.1188701437" id="entry.1188701437">
+    
+    <!-- Q12 (Ide Segar & Kreatif) -->
+    <input type="hidden" name="entry.1016816015" id="entry.1016816015">
+    <input type="hidden" name="entry.524092602" id="entry.524092602">
+    <input type="hidden" name="entry.445620205" id="entry.445620205">
+    
+    <!-- Q13 (Cepat Paham Aplikasi Baru) -->
+    <input type="hidden" name="entry.924751973" id="entry.924751973">
+    <input type="hidden" name="entry.1909118167" id="entry.1909118167">
+    <input type="hidden" name="entry.261381961" id="entry.261381961">
+  </form>
 
-        <div class="header-actions">
-          <button id="btnMonitoringModal" class="btn btn-outline btn-sm" title="Lihat Status Partisipasi Pegawai">
-            <i class="fa-solid fa-chart-pie text-primary"></i>
-            <span>Partisipasi</span>
-          </button>
-          <button id="btnAdminModal" class="btn btn-outline btn-sm admin-btn" title="Buka Panel Admin & Rekapitulasi">
-            <i class="fa-solid fa-user-gear text-warning"></i>
-            <span>Panel Admin</span>
-          </button>
-          <button id="themeToggleBtn" class="btn-icon" title="Ubah Mode Gelap/Terang">
-            <i class="fa-solid fa-moon"></i>
-          </button>
-        </div>
+  <!-- Sidebar Sidebar Menu -->
+  <aside id="sidebar">
+    <div class="brand">
+      <img src="logo.png" alt="BPS Logo" style="width: 40px; height: 40px; object-fit: contain;">
+      <div class="brand-name">
+        <h1>Penilaian Rekan Kerja</h1>
+        <p>Penerapan 5 Budaya Organisasi BPS</p>
+      </div>
+    </div>
+    
+    <nav>
+      <button class="nav-link active" data-tab="kuesioner">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Form Penilaian
+      </button>
+      <button class="nav-link" data-tab="simulator">
+        <svg style="width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+        Panel Admin
+      </button>
+    </nav>
+    
+    <div class="aside-footer">
+      <button id="theme-toggle" class="theme-toggle-btn">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        Mode Gelap
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Wrapper -->
+  <main>
+    <header>
+      <button id="menu-toggle" class="menu-toggle">
+        <svg style="width:24px;height:24px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      
+      <div class="header-meta">
+        <button id="btn-status-partisipasi" class="btn btn-secondary" style="margin-right: 1rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.85rem; border: 1px solid var(--border-color); font-weight: 600;">
+          <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Status Partisipasi
+        </button>
+        <div class="status-badge">Integrasi Form Aktif</div>
       </div>
     </header>
 
-    <!-- Hero / Progress Banner -->
-    <section class="hero-progress-section">
-      <div class="section-container">
-        <div class="progress-bar-card">
-          <div class="progress-info">
-            <div class="step-indicator-badge" id="stepBadge">Langkah 1 dari 7</div>
-            <div class="percentage-badge" id="percentBadge">0% Selesai</div>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
-          </div>
+    <div class="content-container">
 
-          <!-- Stepper Dots -->
-          <div class="stepper-dots-container" id="stepperDots">
-            <div class="step-dot active" data-step="0" title="Identitas Penilai">
-              <span class="dot-icon"><i class="fa-solid fa-user"></i></span>
-              <span class="dot-label">Identitas</span>
-            </div>
-            <div class="step-dot" data-step="1" title="Budaya 1: Be a Leader">
-              <span class="dot-icon"><i class="fa-solid fa-crown"></i></span>
-              <span class="dot-label">Budaya 1</span>
-            </div>
-            <div class="step-dot" data-step="2" title="Budaya 2: Kerja Keras & Cerdas">
-              <span class="dot-icon"><i class="fa-solid fa-bolt"></i></span>
-              <span class="dot-label">Budaya 2</span>
-            </div>
-            <div class="step-dot" data-step="3" title="Budaya 3: KKD">
-              <span class="dot-icon"><i class="fa-solid fa-comments"></i></span>
-              <span class="dot-label">Budaya 3</span>
-            </div>
-            <div class="step-dot" data-step="4" title="Budaya 4: Kualitas Data">
-              <span class="dot-icon"><i class="fa-solid fa-database"></i></span>
-              <span class="dot-label">Budaya 4</span>
-            </div>
-            <div class="step-dot" data-step="5" title="Budaya 5: Inovasi">
-              <span class="dot-icon"><i class="fa-solid fa-lightbulb"></i></span>
-              <span class="dot-label">Budaya 5</span>
-            </div>
-            <div class="step-dot" data-step="6" title="Ringkasan & Kirim">
-              <span class="dot-icon"><i class="fa-solid fa-paper-plane"></i></span>
-              <span class="dot-label">Kirim</span>
-            </div>
-          </div>
+      <!-- ================== TAB: FORM WIZARD ================== -->
+      <section id="kuesioner" class="tab-content active">
+        <div class="section-header">
+          <h2>Kuesioner Penilaian Rekan Kerja</h2>
+          <p>Silakan isi kuesioner dengan objektif untuk mengapresiasi kinerja terbaik rekan kerja Anda.</p>
         </div>
-      </div>
-    </section>
 
-    <!-- Main Content Container -->
-    <main class="main-body">
-      <div class="section-container">
+        <div id="questionnaire-card" class="panel-card">
+          <!-- Progress Indicator Stepper -->
+          <div class="stepper-header">
+            <div class="step-indicator active" data-step="1">
+              <div class="step-circle">1</div>
+              <span>Identitas</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-indicator" data-step="2">
+              <div class="step-circle">2</div>
+              <span>Budaya 1</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-indicator" data-step="3">
+              <div class="step-circle">3</div>
+              <span>Budaya 2</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-indicator" data-step="4">
+              <div class="step-circle">4</div>
+              <span>Budaya 3</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-indicator" data-step="5">
+              <div class="step-circle">5</div>
+              <span>Budaya 4</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-indicator" data-step="6">
+              <div class="step-circle">6</div>
+              <span>Budaya 5</span>
+            </div>
+          </div>
 
-        <!-- Form Element Direct Targetting Hidden Iframe -->
-        <form id="evaluationForm" 
-              action="https://docs.google.com/forms/d/e/1FAIpQLSeI6GP6ZSu8tfpfypM7Yiq0cXafSQLACOuzCKfyqw6SIMvdqw/formResponse" 
-              method="POST" 
-              target="hidden_gform_iframe">
-
-          <!-- Hidden Form Inputs for Google Form Submission Payload -->
-          <input type="hidden" name="entry.1172764076" id="payload_entry_1172764076">
-          <input type="hidden" name="entry.1655685933" id="payload_entry_1655685933">
-          <input type="hidden" name="entry.1440772113" id="payload_entry_1440772113">
-          <input type="hidden" name="entry.241218252" id="payload_entry_241218252">
-          <input type="hidden" name="entry.838929953" id="payload_entry_838929953">
-          <input type="hidden" name="entry.1624184153" id="payload_entry_1624184153">
-          <input type="hidden" name="entry.1601728395" id="payload_entry_1601728395">
-          <input type="hidden" name="entry.616248580" id="payload_entry_616248580">
-          <input type="hidden" name="entry.1697765697" id="payload_entry_1697765697">
-          <input type="hidden" name="entry.1482525708" id="payload_entry_1482525708">
-          <input type="hidden" name="entry.1754737579" id="payload_entry_1754737579">
-          <input type="hidden" name="entry.1016816015" id="payload_entry_1016816015">
-          <input type="hidden" name="entry.924751973" id="payload_entry_924751973">
-
-          <!-- ================= STEP 0: IDENTITAS PENILAI ================= -->
-          <div class="form-step-panel active" id="step0">
-            <div class="card panel-card">
-              <div class="panel-header">
-                <div class="panel-tag tag-primary">
-                  <i class="fa-solid fa-id-card"></i> Identitas Penilai
-                </div>
-                <h2>Selamat Datang di Penilaian Rekan Kerja</h2>
-                <p>Penerapan 5 Budaya Organisasi BPS & Pemilihan Pegawai Teladan (<strong id="introQuarterText">TRIWULAN III</strong>).</p>
-              </div>
-
-              <div class="panel-body">
-                <div class="form-group highlight-box">
-                  <label for="entry_332363972" class="form-label required">
-                    <i class="fa-solid fa-user-tag text-primary"></i> Nama Anda (Penilai)
-                  </label>
-                  <div class="custom-select-wrapper">
-                    <select name="entry.332363972" id="entry_332363972" class="form-control select-evaluator" required>
-                      <option value="" disabled selected>-- Pilih Nama Anda --</option>
-                    </select>
+          <!-- ================== STEP 1: IDENTITAS VOTER ================== -->
+          <div class="step-panel active" data-step="1">
+            <div class="step-section-info">
+              <h4>Langkah 1: Identifikasi Diri</h4>
+              <p>Pilih nama Anda dari daftar Pegawai di bawah ini sebelum melanjutkan ke pengisian kuesioner penilaian budaya.</p>
+            </div>
+            
+            <div class="form-group" style="max-width: 400px; margin: 3rem auto;">
+              <label class="form-label">Nama Anda</label>
+              <div class="searchable-select" data-field="entry.172946375">
+                <button type="button" class="select-trigger">
+                  <span class="selected-value">Pilih Nama Anda</span>
+                  <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="select-dropdown">
+                  <div class="search-box">
+                    <input type="text" class="search-input" placeholder="Cari nama Anda...">
                   </div>
-                  <span class="input-hint"><i class="fa-solid fa-user-shield"></i> Anda tidak dapat memilih nama Anda sendiri pada pertanyaan penilaian.</span>
+                  <div class="options-list"></div>
                 </div>
+              </div>
+            </div>
 
-                <div class="info-alert">
-                  <div class="alert-icon"><i class="fa-solid fa-circle-info"></i></div>
-                  <div class="alert-content">
-                    <h4>Sistem Poin Penilaian 3 Pilihan</h4>
-                    <ul>
-                      <li>Pada setiap pertanyaan, Anda memilih <strong>3 (tiga) nama rekan kerja</strong> secara berurutan:
-                        <ul>
-                          <li>🥇 <strong>Pilihan 1</strong> = Memperoleh <strong>3 Poin</strong></li>
-                          <li>🥈 <strong>Pilihan 2</strong> = Memperoleh <strong>2 Poin</strong></li>
-                          <li>🥉 <strong>Pilihan 3</strong> = Memperoleh <strong>1 Poin</strong></li>
-                        </ul>
-                      </li>
-                      <li>Ketiga pilihan nama dalam 1 pertanyaan <strong>harus berbeda</strong>.</li>
-                      <li>Penilaian terdiri dari 5 Pilar Budaya Organisasi BPS.</li>
+            <!-- Info Box: Sistem Poin Penilaian -->
+            <div class="info-box-point" style="margin: 2rem auto 0; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--border-radius-md); background-color: var(--color-primary-light); display: flex; gap: 1rem; align-items: flex-start; max-width: 600px;">
+              <div class="info-box-icon" style="color: var(--color-primary); font-size: 1.5rem; line-height: 1;">
+                <svg style="width: 24px; height: 24px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+              </div>
+              <div class="info-box-content" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; text-align: left;">
+                <h5 style="color: var(--text-primary); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem;">Sistem Poin Penilaian 3 Pilihan</h5>
+                <ul style="list-style-type: disc; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                  <li>Pada setiap pertanyaan, Anda memilih <strong>3 (tiga) nama rekan kerja</strong> secara berurutan:
+                    <ul style="list-style-type: none; padding-left: 1rem; margin-top: 0.25rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                      <li>🥇 <strong>Pilihan 1</strong> = Memperoleh <strong>3 Poin</strong></li>
+                      <li>🥈 <strong>Pilihan 2</strong> = Memperoleh <strong>2 Poin</strong></li>
+                      <li>🥉 <strong>Pilihan 3</strong> = Memperoleh <strong>1 Poin</strong></li>
                     </ul>
-                  </div>
-                </div>
+                  </li>
+                  <li style="margin-top: 0.25rem;">Ketiga pilihan nama dalam 1 pertanyaan <strong>harus berbeda</strong>.</li>
+                  <li>Penilaian terdiri dari <strong>5 Pilar Budaya Organisasi BPS</strong>.</li>
+                </ul>
               </div>
             </div>
           </div>
 
-          <!-- ================= STEP 1: BUDAYA 1 ================= -->
-          <div class="form-step-panel" id="step1">
-            <div class="card panel-card">
-              <div class="panel-header">
-                <div class="panel-tag tag-warning">
-                  <i class="fa-solid fa-crown"></i> Budaya 1
-                </div>
-                <h2>Be a Leader, Not a Boss</h2>
-                <p class="panel-description">
-                  Di sini kita mau mengapresiasi temen kantor yang ngga cuma bisa merintah doang, tapi yang beneran mengayomi, rajin ngasih contoh baik, dan selalu ada buat ngebantu pas kita lagi pusing sama pekerjaan.
-                </p>
-              </div>
+          <!-- ================== STEP 2: BUDAYA 1 ================== -->
+          <div class="step-panel" data-step="2">
+            <div class="step-section-info">
+              <h4>BUDAYA 1 - BE A LEADER, NOT A BOSS</h4>
+              <p>Di sini kita mau mengapresiasi temen kantor yang ngga cuma bisa merintah doang, tapi yang beneran mengayomi, rajin ngasih contoh baik, dan selalu ada buat ngebantu pas kita lagi pusing sama pekerjaan.</p>
+            </div>
 
-              <div class="panel-body space-y-6">
-                <!-- Q1 -->
-                <div class="question-card" id="qGroup_1172764076">
-                  <div class="q-number">Pertanyaan 1</div>
-                  <label class="q-title required">
-                    Menurutmu, siapa rekan kerja yang paling patut dicontoh dari cara kerja dan kedisiplinannya?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1172764076" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1172764076" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1172764076" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q1 -->
+            <div class="question-card">
+              <div class="question-title">1. Menurutmu, siapa rekan kerja yang paling patut dicontoh dari cara kerja dan kedisiplinannya?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1172764076">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
-
-                <!-- Q2 -->
-                <div class="question-card" id="qGroup_1655685933">
-                  <div class="q-number">Pertanyaan 2</div>
-                  <label class="q-title required">
-                    Siapa yang paling rajin nyebarin energi positif, nyemangatin, atau ngerangkul temen-temen pas lagi pada pusing?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1655685933" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1655685933" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1655685933" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.667406807">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
-
-                <!-- Q3 -->
-                <div class="question-card" id="qGroup_1440772113">
-                  <div class="q-number">Pertanyaan 3</div>
-                  <label class="q-title required">
-                    Kalo lagi buntu sama pekerjaan, siapa sih rekan kerja yang paling enak diajak diskusi dan selalu punya solusi?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1440772113" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1440772113" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1440772113" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.821291043">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- ================= STEP 2: BUDAYA 2 ================= -->
-          <div class="form-step-panel" id="step2">
-            <div class="card panel-card">
-              <div class="panel-header">
-                <div class="panel-tag tag-danger">
-                  <i class="fa-solid fa-bolt"></i> Budaya 2
+            <!-- Q2 -->
+            <div class="question-card">
+              <div class="question-title">2. Siapa yang paling rajin nyebarin energi positif, nyemangatin, atau ngerangkul temen-temen pas lagi pada pusing?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1655685933">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
                 </div>
-                <h2>Kerja Keras, Kerja Cerdas</h2>
-                <p class="panel-description">
-                  Bagian ini khusus buat ngeliat siapa yang paling sat-set! Pilih temen kantor yang kerjanya cepet beres, tanggung jawab, pinter nyari cara kerja yang praktis, dan tetep santuy meskipun deadline lagi numpuk.
-                </p>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.603660721">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.1780363484">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
 
-              <div class="panel-body space-y-6">
-                <!-- Q4 -->
-                <div class="question-card" id="qGroup_241218252">
-                  <div class="q-number">Pertanyaan 1</div>
-                  <label class="q-title required">
-                    Siapa pegawai yang paling sat-set, tanggung jawab, dan paling jarang nunda-nunda kerjaan?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="241218252" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="241218252" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="241218252" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q3 -->
+            <div class="question-card">
+              <div class="question-title">3. Kalo lagi buntu sama pekerjaan, siapa sih rekan kerja yang paling enak diajak diskusi dan selalu punya solusi?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1440772113">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
-
-                <!-- Q5 -->
-                <div class="question-card" id="qGroup_838929953">
-                  <div class="q-number">Pertanyaan 2</div>
-                  <label class="q-title required">
-                    Siapa yang paling jago nyari trik/cara kerja yang lebih praktis, cerdas, dan bikin pekerjaan cepat beres?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="838929953" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="838929953" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="838929953" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.217124217">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
-
-                <!-- Q6 -->
-                <div class="question-card" id="qGroup_1624184153">
-                  <div class="q-number">Pertanyaan 3</div>
-                  <label class="q-title required">
-                    Siapa yang tetep bisa tenang, cool, dan hasil kerjanya tetep rapi meskipun lagi dikejar deadline ketat?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1624184153" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1624184153" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1624184153" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.502694789">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
@@ -373,100 +359,145 @@
             </div>
           </div>
 
-          <!-- ================= STEP 3: BUDAYA 3 ================= -->
-          <div class="form-step-panel" id="step3">
-            <div class="card panel-card">
-              <div class="panel-header">
-                <div class="panel-tag tag-info">
-                  <i class="fa-solid fa-comments"></i> Budaya 3
+          <!-- ================== STEP 3: BUDAYA 2 ================== -->
+          <div class="step-panel" data-step="3">
+            <div class="step-section-info">
+              <h4>BUDAYA 2 - KERJA KERAS, KERJA CERDAS</h4>
+              <p>Bagian ini khusus buat ngeliat siapa yang paling sat-set! Pilih temen kantor yang kerjanya cepet beres, tanggung jawab, pinter nyari cara kerja yang praktis, dan tetep santuy meskipun deadline lagi numpuk.</p>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card">
+              <div class="question-title">4. Siapa pegawai yang paling sat-set, tanggung jawab, dan paling jarang nunda-nunda kerjaan?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.241218252">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
                 </div>
-                <h2>Komunikasi, Koordinasi, dan Diplomasi (KKD)</h2>
-                <p class="panel-description">
-                  Biar kerjaan ngga berantakan, communication is a key. Coba pilih siapa rekan kerja yang paling asik diajak kerja sama, fast-response, dan pinter nyampaiin saran tanpa bikin orang lain tersinggung.
-                </p>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.1789757880">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.103395383">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
 
-              <div class="panel-body space-y-6">
-                <!-- Q7 -->
-                <div class="question-card" id="qGroup_1601728395">
-                  <div class="q-number">Pertanyaan 1</div>
-                  <label class="q-title required">
-                    Siapa yang cara ngomongnya paling enak, jelas, dan gampang dimengerti pas nyampein informasi kerjaan?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1601728395" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1601728395" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1601728395" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q5 -->
+            <div class="question-card">
+              <div class="question-title">5. Siapa yang paling jago nyari trik/cara kerja yang lebih praktis, cerdas, dan bikin pekerjaan cepat beres?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.838929953">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
-
-                <!-- Q8 -->
-                <div class="question-card" id="qGroup_616248580">
-                  <div class="q-number">Pertanyaan 2</div>
-                  <label class="q-title required">
-                    Siapa rekan kerja yang paling asik diajak kerja sama dan selalu fast-response kalau berkoordinasi?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="616248580" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="616248580" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="616248580" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.2131433340">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.1034288732">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                <!-- Q9 -->
-                <div class="question-card" id="qGroup_1697765697">
-                  <div class="q-number">Pertanyaan 3</div>
-                  <label class="q-title required">
-                    Siapa yang paling adem dan pinter nyampaiin saran/masukan tanpa bikin orang lain tersinggung?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1697765697" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q6 -->
+            <div class="question-card">
+              <div class="question-title">6. Siapa yang tetep bisa tenang, cool, dan hasil kerjanya tetep rapi meskipun lagi dikejar deadline ketat?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1624184153">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1697765697" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.622116483">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1697765697" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.293032745">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
@@ -474,72 +505,145 @@
             </div>
           </div>
 
-          <!-- ================= STEP 4: BUDAYA 4 ================= -->
-          <div class="form-step-panel" id="step4">
-            <div class="card panel-card">
-              <div class="panel-header">
-                <div class="panel-tag tag-success">
-                  <i class="fa-solid fa-database"></i> Budaya 4
-                </div>
-                <h2>Kualitas Data</h2>
-                <p class="panel-description">
-                  Soal data dan dokumen tuh ngga boleh asal-asalan. Menurutmu, siapa temen kantor yang paling teliti, rapi, dan paling rajin ngecek ulang biar nggak ada yang salah?
-                </p>
-              </div>
+          <!-- ================== STEP 4: BUDAYA 3 ================== -->
+          <div class="step-panel" data-step="4">
+            <div class="step-section-info">
+              <h4>BUDAYA 3 - KOMUNIKASI, KOORDINASI, DAN DIPLOMASI (KKD)</h4>
+              <p>Biar kerjaan ngga berantakan, communication is a key. Coba pilih siapa rekan kerja yang paling asik diajak kerja sama, fast-response, dan pinter nyampaiin saran tanpa bikin orang lain tersinggung.</p>
+            </div>
 
-              <div class="panel-body space-y-6">
-                <!-- Q10 -->
-                <div class="question-card" id="qGroup_1482525708">
-                  <div class="q-number">Pertanyaan 1</div>
-                  <label class="q-title required">
-                    Siapa yang paling teliti dan minim salah kalau lagi ngerjain data/dokumen?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1482525708" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1482525708" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1482525708" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q7 -->
+            <div class="question-card">
+              <div class="question-title">7. Siapa yang cara ngomongnya paling enak, jelas, dan gampang dimengerti pas nyampein informasi kerjaan?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1601728395">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.325275427">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.110919264">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                <!-- Q11 -->
-                <div class="question-card" id="qGroup_1754737579">
-                  <div class="q-number">Pertanyaan 2</div>
-                  <label class="q-title required">
-                    Siapa yang paling rajin ngecek ulang data sampai bener-bener dipastikan nggak ada yang keliru?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1754737579" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q8 -->
+            <div class="question-card">
+              <div class="question-title">8. Siapa rekan kerja yang paling asik diajak kerja sama dan selalu fast response kalau berkoordinasi?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.616248580">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1754737579" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.2133596251">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1754737579" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.1576415128">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-card">
+              <div class="question-title">9. Siapa yang paling adem dan pinter nyampaiin saran/masukan tanpa bikin orang lain tersinggung?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1697765697">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.1824981101">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.614601069">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
@@ -547,72 +651,99 @@
             </div>
           </div>
 
-          <!-- ================= STEP 5: BUDAYA 5 ================= -->
-          <div class="form-step-panel" id="step5">
-            <div class="card panel-card">
-              <div class="panel-header">
-                <div class="panel-tag tag-purple">
-                  <i class="fa-solid fa-lightbulb"></i> Budaya 5
-                </div>
-                <h2>Inovasi Setiap Lini</h2>
-                <p class="panel-description">
-                  Terakhir nih! Siapa sih temen kantor yang paling sering punya ide-ide unik/kreatif buat kantor kita? atau yang paling jago dan cepet paham kalau ada aplikasi/cara kerja baru di kantor?
-                </p>
-              </div>
+          <!-- ================== STEP 5: BUDAYA 4 ================== -->
+          <div class="step-panel" data-step="5">
+            <div class="step-section-info">
+              <h4>BUDAYA 4 - KUALITAS DATA</h4>
+              <p>Soal data dan dokumen tuh ngga boleh asal-asalan. Menurutmu, siapa temen kantor yang paling teliti, rapi, dan paling rajin ngecek ulang biar nggak ada yang salah?</p>
+            </div>
 
-              <div class="panel-body space-y-6">
-                <!-- Q12 -->
-                <div class="question-card" id="qGroup_1016816015">
-                  <div class="q-number">Pertanyaan 1</div>
-                  <label class="q-title required">
-                    Siapa yang paling sering punya ide-ide baru yang segar dan kreatif buat kemajuan tim kita?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1016816015" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1016816015" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
-                    </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="1016816015" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q10 -->
+            <div class="question-card">
+              <div class="question-title">10. Siapa yang paling teliti dan minim salah kalau lagi ngerjain data/dokumen?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1482525708">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.106667127">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.354149777">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                <!-- Q13 -->
-                <div class="question-card" id="qGroup_924751973">
-                  <div class="q-number">Pertanyaan 2</div>
-                  <label class="q-title required">
-                    Siapa yang paling jago dan paling cepet paham kalau ada tools, aplikasi, atau cara baru di kantor?
-                  </label>
-                  <div class="ranking-options-grid">
-                    <div class="rank-box rank-1">
-                      <span class="rank-badge rank-1-badge">🥇 Pilihan 1</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="924751973" data-rank="1" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+            <!-- Q11 -->
+            <div class="question-card">
+              <div class="question-title">11. Siapa yang paling rajin ngecek ulang data sampai bener-bener dipastikan nggak ada yang keliru?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1754737579">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
-                    <div class="rank-box rank-2">
-                      <span class="rank-badge rank-2-badge">🥈 Pilihan 2</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="924751973" data-rank="2" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.1502248810">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
-                    <div class="rank-box rank-3">
-                      <span class="rank-badge rank-3-badge">🥉 Pilihan 3</span>
-                      <select class="form-control select-pegawai rank-select" data-qid="924751973" data-rank="3" required>
-                        <option value="" disabled selected>-- Pilih Pegawai --</option>
-                      </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.1188701437">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
                 </div>
@@ -620,274 +751,327 @@
             </div>
           </div>
 
-          <!-- ================= STEP 6: RINGKASAN & KONFIRMASI ================= -->
-          <div class="form-step-panel" id="step6">
-            <div class="card panel-card">
-              <div class="panel-header text-center">
-                <div class="panel-tag tag-primary inline-flex">
-                  <i class="fa-solid fa-clipboard-check"></i> Final Review
-                </div>
-                <h2>Ringkasan Poin Penilaian Anda</h2>
-                <p>Periksa kembali urutan 3 pilihan nama (3 Poin, 2 Poin, 1 Poin) pada setiap kriteria sebelum dikirimkan.</p>
-              </div>
+          <!-- ================== STEP 6: BUDAYA 5 ================== -->
+          <div class="step-panel" data-step="6">
+            <div class="step-section-info">
+              <h4>BUDAYA 5 - INOVASI SETIAP LINI</h4>
+              <p>Terakhir nih! Siapa sih temen kantor yang paling sering punya ide-ide unik/kreatif buat kantor kita? atau yang paling jago dan cepet paham kalau ada aplikasi/cara kerja baru di kantor?</p>
+            </div>
 
-              <div class="panel-body">
-                <div class="summary-box">
-                  <div class="summary-evaluator-card">
-                    <div class="evaluator-icon"><i class="fa-solid fa-user-check"></i></div>
-                    <div class="evaluator-details">
-                      <span class="label">Nama Penilai:</span>
-                      <h3 id="summaryEvaluatorName" class="value text-primary">-</h3>
+            <!-- Q12 -->
+            <div class="question-card">
+              <div class="question-title">12. Siapa yang paling sering punya ide-ide baru yang segar dan kreatif buat kemajuan tim kita?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.1016816015">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
                     </div>
                   </div>
-
-                  <div class="summary-grid" id="summaryListGrid">
-                    <!-- Dynamic Summary Rows Generated by JS -->
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.524092602">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
                   </div>
                 </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.445620205">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-                <div class="submit-agreement-box">
-                  <label class="checkbox-custom">
-                    <input type="checkbox" id="confirmCheckbox" required>
-                    <span class="checkbox-mark"></span>
-                    <span class="checkbox-text">
-                      Saya menyatakan bahwa pilihan nilai di atas diisi secara jujur dan obyektif sesuai dengan pengamatan kerja.
-                    </span>
-                  </label>
+            <!-- Q13 -->
+            <div class="question-card">
+              <div class="question-title">13. Siapa yang paling jago dan paling cepet paham kalau ada tools, aplikasi, atau cara baru di kantor?</div>
+              <div class="choices-row">
+                <div class="form-group">
+                  <label class="form-label">Pilihan 1</label>
+                  <div class="searchable-select" data-field="entry.924751973">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 2</label>
+                  <div class="searchable-select" data-field="entry.1909118167">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Pilihan 3</label>
+                  <div class="searchable-select" data-field="entry.261381961">
+                    <button type="button" class="select-trigger">
+                      <span class="selected-value">Pilih Pegawai</span>
+                      <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="select-dropdown">
+                      <div class="search-box"><input type="text" class="search-input" placeholder="Cari nama..."></div>
+                      <div class="options-list"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-        </form> <!-- /form -->
-
-        <!-- SUCCESS SCREEN PANEL (STEP 7) -->
-        <div class="form-step-panel" id="step7">
-          <div class="card panel-card success-card text-center">
-            <div class="success-icon-wrapper">
-              <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <h2 class="success-title">Penilaian Berhasil Dikirim!</h2>
-            <p class="success-subtitle">
-              Terima kasih atas partisipasi Anda dalam mendukung <strong>Penerapan 5 Budaya Organisasi BPS</strong> dan penentuan <strong>Pegawai Teladan</strong>.
-            </p>
-
-            <div class="receipt-box">
-              <div class="receipt-header">
-                <i class="fa-solid fa-receipt"></i> Bukti Pengiriman Penilaian
-              </div>
-              <div class="receipt-body">
-                <p>Penilai: <strong id="receiptEvaluator">-</strong></p>
-                <p>Periode: <strong id="receiptQuarterText">-</strong></p>
-                <p>Waktu Pengiriman: <strong id="receiptTimestamp">-</strong></p>
-                <p>Status: <span class="status-badge success"><i class="fa-solid fa-cloud-arrow-up"></i> Terverifikasi & Tersimpan di Database Rekapitulasi</span></p>
-              </div>
-            </div>
-
-            <div class="success-actions">
-              <button type="button" id="btnResetNewSubmit" class="btn btn-primary btn-lg">
-                <i class="fa-solid fa-rotate-left"></i> Isi Penilaian Baru
+          <!-- Wizard Navigation Buttons -->
+          <div class="stepper-nav">
+            <div id="btn-prev-container">
+              <button type="button" id="btn-prev" class="btn btn-secondary">
+                <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                Kembali
               </button>
             </div>
-          </div>
-        </div>
-
-      </div>
-    </main>
-
-    <!-- Sticky Navigation Controls Footer -->
-    <footer class="main-footer" id="stickyFooter">
-      <div class="section-container footer-flex">
-        <button type="button" id="btnPrev" class="btn btn-outline" disabled>
-          <i class="fa-solid fa-arrow-left"></i> Kembali
-        </button>
-
-        <div class="footer-center-info">
-          <span id="footerStepText">Tahap 1 dari 7</span>
-        </div>
-
-        <button type="button" id="btnNext" class="btn btn-primary">
-          Lanjut <i class="fa-solid fa-arrow-right"></i>
-        </button>
-
-        <button type="button" id="btnSubmitForm" class="btn btn-success" style="display:none;">
-          <i class="fa-solid fa-paper-plane"></i> Kirim Penilaian
-        </button>
-      </div>
-    </footer>
-  </div>
-
-  <!-- MONITORING STATUS MODAL (SIAPA SUDAH & BELUM NGISI) -->
-  <div class="modal-overlay" id="monitoringModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title">
-          <i class="fa-solid fa-users-gear text-primary"></i>
-          <h3>Status Partisipasi Form (<span id="modalQuarterLabel">TRIWULAN III</span>)</h3>
-        </div>
-        <button class="modal-close" id="btnCloseMonitoringModal">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="monitoring-stats-grid">
-          <div class="stat-card stat-total">
-            <span class="stat-num" id="statTotalPegawai">26</span>
-            <span class="stat-label">Total Pegawai</span>
-          </div>
-          <div class="stat-card stat-done">
-            <span class="stat-num" id="statSudahNgisi">0</span>
-            <span class="stat-label">Sudah Mengisi</span>
-          </div>
-          <div class="stat-card stat-pending">
-            <span class="stat-num" id="statBelumNgisi">26</span>
-            <span class="stat-label">Belum Mengisi</span>
-          </div>
-        </div>
-
-        <div class="search-filter-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="searchPegawaiInput" placeholder="Cari nama pegawai..." class="form-control">
-        </div>
-
-        <div class="pegawai-status-list" id="pegawaiStatusContainer">
-          <!-- Dynamic Pegawai Status Items Generated by JS -->
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <span class="footer-note"><i class="fa-solid fa-circle-info"></i> Status diperbarui otomatis saat pegawai mengirim penilaian.</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN REKAPITULASI & MANAGEMENT DASHBOARD MODAL -->
-  <div class="modal-overlay" id="adminModal">
-    <div class="modal-card modal-admin-card">
-      <div class="modal-header">
-        <div class="modal-title">
-          <i class="fa-solid fa-user-shield text-warning"></i>
-          <h3>Panel Admin & Rekapitulasi Hasil</h3>
-        </div>
-        <button class="modal-close" id="btnCloseAdminModal">&times;</button>
-      </div>
-
-      <!-- Admin PIN Auth View -->
-      <div class="modal-body" id="adminPinView">
-        <div class="admin-auth-box">
-          <i class="fa-solid fa-lock auth-icon"></i>
-          <h4>Masukkan PIN Admin</h4>
-          <p>Masukkan PIN untuk membuka rekapitulasi poin dan manajemen triwulan.</p>
-          <div class="form-group margin-top">
-            <input type="password" id="adminPinInput" class="form-control text-center pin-input" placeholder="Masukkan PIN (Default: 1234)">
-          </div>
-          <button class="btn btn-primary width-full margin-top" id="btnAuthAdmin">
-            <i class="fa-solid fa-key"></i> Buka Panel Admin
-          </button>
-        </div>
-      </div>
-
-      <!-- Admin Dashboard Content View -->
-      <div class="modal-body" id="adminDashboardView" style="display:none;">
-        
-        <!-- Admin Navigation Tabs -->
-        <div class="admin-tabs">
-          <button class="tab-btn active" data-tab="tabLeaderboard">
-            <i class="fa-solid fa-trophy text-warning"></i> Rekap Poin & Peringkat
-          </button>
-          <button class="tab-btn" data-tab="tabQuarter">
-            <i class="fa-solid fa-calendar-days text-primary"></i> Manajemen Triwulan
-          </button>
-          <button class="tab-btn" data-tab="tabSheets">
-            <i class="fa-solid fa-table-cells text-success"></i> Google Spreadsheet
-          </button>
-        </div>
-
-        <!-- TAB 1: REKAP POIN & LEADERBOARD -->
-        <div class="tab-pane active" id="tabLeaderboard">
-          <div class="rekap-header-bar">
-            <div>
-              <h4 id="rekapQuarterTitle">Hasil Rekapitulasi Poin - TRIWULAN III</h4>
-              <p class="text-muted text-sm">Poin dihitung dari 3 Poin (Juara 1), 2 Poin (Juara 2), dan 1 Poin (Juara 3).</p>
-            </div>
-            <button class="btn btn-outline btn-sm" id="btnExportRekapCsv">
-              <i class="fa-solid fa-download"></i> Ekspor CSV
+            <button type="button" id="btn-next" class="btn btn-primary" disabled>
+              <span id="btn-next-text">Lanjut</span>
+              <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
+        </div>
+      </section>
 
-          <div class="table-responsive margin-top">
-            <table class="table-rekap" id="leaderboardTable">
-              <thead>
-                <tr>
-                  <th>Peringkat</th>
-                  <th>Nama Pegawai</th>
-                  <th>Total Poin</th>
-                  <th>Pilihan 1 (3pt)</th>
-                  <th>Pilihan 2 (2pt)</th>
-                  <th>Pilihan 3 (1pt)</th>
-                </tr>
-              </thead>
-              <tbody id="leaderboardTbody">
-                <!-- Generated by JS -->
-              </tbody>
-            </table>
+      <!-- ================== TAB: PANEL ADMIN ================== -->
+      <section id="simulator" class="tab-content">
+        <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+          <div>
+            <h2>Panel Admin & Rekapitulasi Hasil</h2>
+            <p>Panel admin untuk mengelola kuesioner, rekapitulasi poin, reset data, dan mengunduh spreadsheet.</p>
           </div>
+          <button id="btn-close-admin-panel" class="modal-close-btn" style="font-size: 2rem; line-height: 1;">&times;</button>
         </div>
 
-        <!-- TAB 2: MANAJEMEN TRIWULAN & RESET -->
-        <div class="tab-pane" id="tabQuarter">
-          <div class="quarter-config-card">
-            <h4><i class="fa-solid fa-sliders text-primary"></i> Pengaturan Periode Triwulan Active</h4>
-            <p class="text-muted text-sm margin-bottom">Pilih periode triwulan yang sedang berjalan untuk pengisian form.</p>
-            
-            <div class="form-group">
-              <label class="form-label font-bold">Periode Aktif Saat Ini:</label>
-              <select id="selectQuarterActive" class="form-control">
-                <option value="TRIWULAN I">TRIWULAN I (Januari - Maret)</option>
-                <option value="TRIWULAN II">TRIWULAN II (April - Juni)</option>
-                <option value="TRIWULAN III" selected>TRIWULAN III (Juli - September)</option>
-                <option value="TRIWULAN IV">TRIWULAN IV (Oktober - Desember)</option>
-              </select>
-            </div>
+        <!-- Lock Screen View -->
+        <div id="simulator-locked-view" class="panel-card" style="max-width: 400px; margin: 3rem auto; padding: 2.5rem; text-align: center;">
+          <div style="width: 60px; height: 60px; background: rgba(34, 110, 147, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <svg style="width: 28px; height: 28px; color: var(--color-primary); fill: none; stroke: currentColor; stroke-width: 2;" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Panel Admin Terkunci</h3>
+          <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.5;">Masukkan password administrator untuk mengakses panel admin.</p>
+          <div class="form-group" style="text-align: left; margin-bottom: 1.5rem;">
+            <input type="password" id="sim-password" class="sim-input" placeholder="Password Administrator..." style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem; box-sizing: border-box;">
+          </div>
+          <button id="btn-unlock-sim" class="btn btn-primary" style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px;">Buka Kunci</button>
+        </div>
 
-            <div class="reset-box margin-top">
-              <div class="reset-info">
-                <h5><i class="fa-solid fa-rotate-left text-danger"></i> Reset Status Partisipasi untuk Triwulan Baru</h5>
-                <p>Fitur ini digunakan ketika memasuki triwulan baru. Status seluruh 26 pegawai akan diulang menjadi <strong>"Belum Mengisi (0)"</strong> agar semua pegawai dapat mengisi kembali form di triwulan baru.</p>
+        <!-- Actual Simulator Panel (Hidden by default) -->
+        <div id="simulator-content-view" style="display: none;">
+          <!-- Admin Panel Tabs -->
+          <div class="admin-tabs" style="display: flex; gap: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+            <button class="admin-tab-btn active" data-admin-tab="rekap-poin">🏆 Rekap Poin & Peringkat</button>
+            <button class="admin-tab-btn" data-admin-tab="manajemen-triwulan">📅 Manajemen Triwulan</button>
+            <button class="admin-tab-btn" data-admin-tab="google-spreadsheet">🟢 Google Spreadsheet</button>
+            <button class="admin-tab-btn" data-admin-tab="manajemen-pegawai">👤 Manajemen Pegawai</button>
+          </div>
+
+          <!-- Tab Content: Rekap Poin & Peringkat -->
+          <div class="admin-tab-content active" id="admin-tab-rekap-poin">
+            <div class="panel-card" style="padding: 2rem;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                <div>
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.25rem;">Hasil Rekapitulasi Poin</h3>
+                  <p style="font-size: 0.85rem; color: var(--text-muted);">Poin dihitung dari 3 Poin (Juara 1), 2 Poin (Juara 2), dan 1 Poin (Juara 3).</p>
+                </div>
+                <button id="btn-admin-export-csv" class="btn btn-secondary" style="color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;">
+                  <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Ekspor CSV
+                </button>
               </div>
-              <button class="btn btn-danger margin-top" id="btnResetQuarterStatus">
-                <i class="fa-solid fa-trash-arrow-up"></i> Reset Status Partisipasi ke 0 (Triwulan Baru)
-              </button>
+
+              <!-- Table Container -->
+              <div style="overflow-x: auto; width: 100%;">
+                <table class="rekap-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem;">
+                  <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color); color: var(--text-secondary); font-weight: 600;">
+                      <th style="padding: 1rem 0.5rem; width: 100px;">Peringkat</th>
+                      <th style="padding: 1rem 1rem;">Nama Pegawai</th>
+                      <th style="padding: 1rem 1rem; text-align: center; width: 120px;">Total Poin</th>
+                      <th style="padding: 1rem 1rem; text-align: center;">Pilihan 1 (3pt)</th>
+                      <th style="padding: 1rem 1rem; text-align: center;">Pilihan 2 (2pt)</th>
+                      <th style="padding: 1rem 1rem; text-align: center;">Pilihan 3 (1pt)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rekap-table-body">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- TAB 3: GOOGLE SPREADSHEET ACCESS -->
-        <div class="tab-pane" id="tabSheets">
-          <div class="sheets-access-card">
-            <div class="sheets-icon"><i class="fa-solid fa-file-excel"></i></div>
-            <h4>Tautan Khusus Admin ke Google Spreadsheet</h4>
-            <p>Database hasil jawaban terintegrasi otomatis ke sheet <strong>JawabanGForm</strong>.</p>
+          <!-- Tab Content: Manajemen Triwulan -->
+          <div class="admin-tab-content" id="admin-tab-manajemen-triwulan" style="display: none;">
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+              <!-- Reset Card -->
+              <div class="panel-card simulation-panel" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                <div>
+                  <div class="panel-title" style="margin-bottom: 1rem;">
+                    <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Reset Periode Penilaian</h3>
+                  </div>
+                  <div style="font-size:0.9rem;line-height:1.6;color:var(--text-secondary); margin-bottom: 2rem;">
+                    <p>Gunakan tombol di bawah ini untuk menghapus semua data voting lokal dari `localStorage` serta mengirim instruksi pembersihan data di Google Spreadsheet agar sistem bersih dan siap digunakan kembali untuk periode penilaian berikutnya.</p>
+                  </div>
+                </div>
+                <div>
+                  <button id="btn-clear-votes" class="btn btn-secondary" style="color:var(--color-danger); border: 1px solid var(--color-danger); width: 100%; justify-content: center; padding: 0.75rem 1rem; font-weight: 700; border-radius: var(--border-radius-sm); transition: all var(--transition-fast);">
+                    <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                    Reset Semua Data & Spreadsheet
+                  </button>
+                </div>
+              </div>
 
-            <a href="https://docs.google.com/spreadsheets/d/1igAxZWQ6A2B6g8PDlc25Hu01p7Om2jNkWaPeEq92iOo/edit?gid=1425982514#gid=1425982514" 
-               target="_blank" 
-               class="btn btn-success btn-lg margin-top">
-              <i class="fa-solid fa-up-right-from-square"></i> Buka Spreadsheet Google (JawabanGForm)
-            </a>
+              <!-- Console logging output -->
+              <div class="panel-card" style="margin-bottom:0; padding: 2rem; height: 100%;">
+                <div class="panel-title" style="margin-bottom: 1rem;">
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Log Output Konsol</h3>
+                </div>
+                <div id="sim-console" class="sim-console" style="height: 180px;">
+                  <div class="sim-console-line info">[Sistem] Panel Admin siap digunakan.</div>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <div class="info-alert margin-top text-left">
-              <div class="alert-icon"><i class="fa-solid fa-code"></i></div>
-              <div class="alert-content">
-                <h4>Petunjuk Integrasi Webhook (Opsional)</h4>
-                <p class="text-xs text-muted">Untuk integrasi langsung tanpa batas, Anda juga dapat menambahkan skrip Apps Script sederhana di menu <em>Extensions > Apps Script</em> pada Google Sheet tersebut.</p>
+          <!-- Tab Content: Google Spreadsheet -->
+          <div class="admin-tab-content" id="admin-tab-google-spreadsheet" style="display: none;">
+            <div class="panel-card" style="padding: 2rem;">
+              <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Integrasi Google Spreadsheet</h3>
+              <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">Data penilaian yang dikirimkan oleh pegawai secara real-time terhubung ke Google Apps Script dan disimpan di spreadsheet berikut:</p>
+              
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a id="btn-open-spreadsheet" href="https://docs.google.com/spreadsheets/d/1DbriQuuJMVSN4OdSQx9uHnkKDe0D2sQ6nwq_uWiyZoQ/edit?gid=1425982514#gid=1425982514" target="_blank" class="btn btn-secondary" style="color:var(--color-primary);border-color:var(--color-primary);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:0.5rem; font-weight: 600;">
+                  <svg style="width:16px;height:16px;stroke:currentColor;stroke-width:2.5;fill:none;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Buka Google Spreadsheet
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content: Manajemen Pegawai -->
+          <div class="admin-tab-content" id="admin-tab-manajemen-pegawai" style="display: none;">
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+              <!-- Add Employee Card -->
+              <div class="panel-card" style="padding: 2rem; display: flex; flex-direction: column; justify-content: flex-start; height: 100%;">
+                <div class="panel-title" style="margin-bottom: 1rem;">
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Tambah Pegawai Baru</h3>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.5;">Masukkan nama lengkap pegawai baru yang akan ditambahkan ke sistem penilaian.</p>
+                <div class="form-group" style="text-align: left; margin-bottom: 1.5rem;">
+                  <input type="text" id="new-employee-name" class="sim-input" placeholder="Nama Lengkap Pegawai..." style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem; box-sizing: border-box;">
+                </div>
+                <button id="btn-add-employee" class="btn btn-primary" style="width: 100%; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 600;">Tambah Pegawai</button>
+              </div>
+
+              <!-- List of Employees Card -->
+              <div class="panel-card" style="padding: 2rem; display: flex; flex-direction: column; height: 100%;">
+                <div class="panel-title" style="margin-bottom: 0.5rem;">
+                  <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Daftar Semua Pegawai</h3>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">Total: <span id="admin-total-pegawai-count">0</span> pegawai</p>
+                <div class="status-search-box" style="position: relative; margin-bottom: 1rem;">
+                  <input type="text" id="admin-employees-search" placeholder="Cari nama pegawai..." style="width: 100%; padding: 0.65rem 1rem 0.65rem 2.25rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 0.9rem; box-sizing: border-box; outline: none;">
+                  <svg style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; color: var(--text-muted); fill: none; stroke: currentColor; stroke-width: 2.5;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <div id="custom-employees-list-container" style="flex-grow: 1; overflow-y: auto; max-height: 280px; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.25rem;">
+                  <!-- Will be dynamically populated with all employees and labels/actions -->
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
+    </div>
+  </main>
+
+  <!-- Modal Status Partisipasi Form -->
+  <div id="modal-status-partisipasi" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.15rem; color: var(--text-primary);">
+          <svg style="width: 22px; height: 22px; color: var(--color-primary); fill: none; stroke: currentColor; stroke-width: 2.5;" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Status Partisipasi Form
+        </div>
+        <button class="modal-close-btn" id="btn-close-status-modal">&times;</button>
+      </div>
+      
+      <div class="modal-body" style="padding: 1.5rem; overflow-y: auto; max-height: calc(85vh - 120px);">
+        <!-- Metric Cards -->
+        <div class="status-metrics-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+          <div class="status-metric-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; box-shadow: var(--shadow-sm);">
+            <div id="status-total-pegawai" style="font-size: 1.75rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.25rem;">26</div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);">Total Pegawai</div>
+          </div>
+          <div class="status-metric-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; box-shadow: var(--shadow-sm);">
+            <div id="status-sudah-mengisi" style="font-size: 1.75rem; font-weight: 800; color: var(--color-success); margin-bottom: 0.25rem;">0</div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);">Sudah Mengisi</div>
+          </div>
+          <div class="status-metric-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem; text-align: center; box-shadow: var(--shadow-sm);">
+            <div id="status-belum-mengisi" style="font-size: 1.75rem; font-weight: 800; color: var(--color-warning); margin-bottom: 0.25rem;">26</div>
+            <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);">Belum Mengisi</div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="status-search-box" style="position: relative; margin-bottom: 1.5rem;">
+          <input type="text" id="status-search-input" placeholder="Cari nama pegawai..." style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary); font-size: 0.95rem; box-sizing: border-box; outline: none;">
+          <svg style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-muted); fill: none; stroke: currentColor; stroke-width: 2.5;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+
+        <!-- Employee Status List -->
+        <div id="status-employees-list" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 350px; overflow-y: auto; padding-right: 0.25rem;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+      
+      <div class="modal-footer" style="padding: 1rem 1.5rem; border-top: 1px solid var(--border-color); display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-secondary);">
+        <svg style="width: 16px; height: 16px; color: var(--text-muted); fill: currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        Status diperbarui otomatis saat pegawai mengirim penilaian.
       </div>
     </div>
   </div>
 
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main JavaScript File -->
   <script src="app.js"></script>
 </body>
 </html>
+
